@@ -1,0 +1,4 @@
+CREATE TABLE teachers (
+    id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    experience_years SMALLINT NOT NULL
+);

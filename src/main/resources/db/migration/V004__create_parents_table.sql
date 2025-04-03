@@ -1,0 +1,4 @@
+CREATE TABLE parents (
+    id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    occupation VARCHAR(255) NOT NULL
+);
