@@ -1,5 +1,4 @@
 <configuration>
-
     <!-- Console log config -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
@@ -20,10 +19,8 @@
         </encoder>
     </appender>
 
-    <!-- Logging on INFO level -->
-    <root level="INFO">
+    <root>
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>
     </root>
-
 </configuration>
