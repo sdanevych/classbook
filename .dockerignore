@@ -1,0 +1,12 @@
+.env
+target/
+!target/classbook.jar
+logs/*.log
+*.tmp
+*.bak
+HELP.md
+
+# IDE
+.idea/
+*.iml
+.vscode/

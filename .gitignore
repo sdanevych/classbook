@@ -1,6 +1,7 @@
-HELP.md
+.env
 target/
 logs/*.log
+HELP.md
 
 ### IntelliJ IDEA ###
 .idea
