@@ -1,0 +1,33 @@
+name: Testing with Docker Compose
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project sources
+        uses: actions/checkout@v4
+
+      - name: Create docker test image
+        run: docker build -f Dockerfile.test -t classbook-test .
+
+      - name: Start test services
+        run: docker compose -f docker-compose.test.yml up -d
+        env:
+          TEST_DB_USER: ${{ secrets.TEST_DB_USER }}
+          TEST_DB_PASS: ${{ secrets.TEST_DB_PASS }}
+          POSTGRES_DB: classbook
+          TEST_JWT_SECRET: ${{ secrets.TEST_JWT_SECRET }}
+
+      - name: Show test report on failure
+        if: failure()
+        run: |
+          echo "=== TEST REPORT ==="
+          cat target/surefire-reports/*.txt || true
+
+      - name: Shutdown
+        run: docker compose -f docker-compose.test.yml down
